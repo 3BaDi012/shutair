@@ -1,140 +1,306 @@
 (function () {
   "use strict";
 
+  const VALUES_AR = [
+    "الجودة والابتكار",
+    "السرية التامة",
+    "الشفافية والنزاهة",
+    "السرعة والدقة",
+  ];
+  const VALUES_EN = [
+    "Quality and innovation",
+    "Strict confidentiality",
+    "Transparency and integrity",
+    "Speed and precision",
+  ];
+
+  const GOALS_AR = [
+    "توفير أفضل الحلول القانونية لمجموعة واسعة من المستفيدين داخل المملكة العربية السعودية وخارجها.",
+    "الالتزام بالأخلاقيات السامية لمهنة المحاماة.",
+    "خدمة الشركات والمؤسسات التجارية والمصانع والأفراد الراغبين في الاستثمار داخل المملكة.",
+    "العمل الجاد المخلص لتحقيق أهدافنا وأهداف عملائنا.",
+  ];
+  const GOALS_EN = [
+    "Deliver sound legal solutions to a wide range of beneficiaries inside and outside the Kingdom of Saudi Arabia.",
+    "Uphold the high ethics of the legal profession.",
+    "Serve companies, commercial establishments, factories, and individuals seeking to invest within the Kingdom.",
+    "Work diligently and in good faith toward our objectives and our clients’ objectives.",
+  ];
+
+  const BRANCHES_AR = ["الرياض", "جدة", "القصيم", "حائل", "ينبع"];
+  const BRANCHES_EN = ["Riyadh", "Jeddah", "Al-Qassim", "Ha'il", "Yanbu"];
+
+  const CLIENTS_AR = [
+    "فرع شركة شاينا هوانكيو كونتراكتنج آند إنجينيرينغ كوربوريشن",
+    "شركة عبدالرحمن النملة للمقاولات",
+    "شركة فورميلا وان للمقاولات",
+    "شركة الكمال العربية المحدودة",
+    "شركة سمات العربية للخدمات اللوجستية",
+    "شركة بروز العربية",
+    "شركة نجم الثريا",
+    "شركة ركن الأصيل",
+    "شركة فارس القصيم",
+    "شركة الجذور المتكاملة",
+  ];
+  const CLIENTS_EN = [
+    "China Huanqiu Contracting & Engineering Corporation (branch)",
+    "Abdulrahman Al-Namlah Contracting Company",
+    "Formula One Contracting Company",
+    "Al Kamal Arabia Limited Company",
+    "Simat Arabia Logistics Services Company",
+    "Brooz Arabia Company",
+    "Najm Al Thuraya Company",
+    "Rukn Al Aseel Company",
+    "Faris Al Qassim Company",
+    "Integrated Roots Company",
+  ];
+
+  const DOC_ITEMS_AR = [
+    "الوكالات للأفراد والمؤسسات والشركات",
+    "الإفراغات العقارية",
+    "الرهن",
+    "فك الرهن",
+    "توثيق عقود الشركات",
+    "الإفراغ والرهن",
+    "الإقرار المالي",
+  ];
+  const DOC_ITEMS_EN = [
+    "Powers of attorney for individuals, establishments, and companies",
+    "Real estate conveyancing",
+    "Mortgages",
+    "Mortgage release",
+    "Notarization of company contracts",
+    "Conveyancing and mortgages",
+    "Financial acknowledgments",
+  ];
+
+  const SERVICE_SECTIONS = [
+    {
+      titleAr: "الترافع والتقاضي",
+      titleEn: "Litigation and pleading",
+      bodyAr:
+        "تمثيل العملاء في جميع إجراءات التقاضي لكافة أنواع القضايا (التجارية، العمالية، الجنائية، الحقوقية، العقارية، الأحوال الشخصية وغيرها) لدى المحاكم والجهات العدلية وأمام اللجان القضائية وشبه القضائية وعلى اختلاف أنواعها ودرجاتها القضائية.",
+      bodyEn:
+        "Representing clients across litigation for commercial, labor, criminal, civil, real estate, personal status, and other matters before courts, justice bodies, judicial and quasi-judicial committees, at all levels.",
+    },
+    {
+      titleAr: "الاستشارات القانونية والشرعية",
+      titleEn: "Legal and Sharia consultations",
+      bodyAr:
+        "تقديم الاستشارات القانونية والشرعية بشكل احترافي مع الامتثال الكامل للقوانين والأنظمة المحلية والاتفاقيات الدولية.",
+      bodyEn:
+        "Professional legal and Sharia-compliant consultations with full adherence to local laws, regulations, and international agreements.",
+    },
+    {
+      titleAr: "صياغة العقود",
+      titleEn: "Contract drafting",
+      bodyAr: "إعداد ومراجعة العقود والاتفاقيات ومذكرات التفاهم على اختلاف أنواعها.",
+      bodyEn: "Preparing and reviewing contracts, agreements, and memoranda of understanding across their various types.",
+    },
+    {
+      titleAr: "التحكيم",
+      titleEn: "Arbitration",
+      bodyAr:
+        "توفير وسائل بديلة لتسوية المنازعات تشمل التحكيم والصلح والوساطة القانونية والتسويات الودية، مع تمثيل الأطراف أثناء المفاوضات.",
+      bodyEn:
+        "Alternative dispute resolution including arbitration, conciliation, legal mediation, and amicable settlements, with representation during negotiations.",
+    },
+    {
+      titleAr: "التركات والأوقاف والوصايا",
+      titleEn: "Estates, endowments, and wills",
+      bodyAr:
+        "قسمة التركات وصياغة الوصايا وتنفيذها وإدارة الأوقاف والأصول والمسائل القانونية المرتبطة بالميراث والكيانات العائلية.",
+      bodyEn:
+        "Estate division, drafting and executing wills, managing endowments and assets, and legal matters related to inheritance and family entities.",
+      subs: [
+        {
+          titleAr: "القضايا العقارية",
+          titleEn: "Real estate matters",
+          bodyAr: "خدمات قانونية في أنظمة العقار واللوائح والرهن العقاري.",
+          bodyEn: "Legal services on real estate laws, regulations, and mortgages.",
+        },
+        {
+          titleAr: "خدمة التسجيل العيني للعقار",
+          titleEn: "In-kind real estate registration",
+          bodyAr: "خدمة مخصصة للتسجيل العيني للعقار وفق ما نشر عن المكتب.",
+          bodyEn: "In-kind property registration services as published by the firm.",
+        },
+      ],
+    },
+    {
+      titleAr: "المنازعات التأمينية والمصرفية",
+      titleEn: "Insurance and banking disputes",
+      bodyAr:
+        "تقديم استشارات قانونية وتمثيل للموكلين أمام الجهات القضائية واللجان شبه القضائية في المنازعات التأمينية والمصرفية.",
+      bodyEn:
+        "Legal consultations and representation before judicial and quasi-judicial committees in insurance and banking disputes.",
+    },
+    {
+      titleAr: "قطاع الأعمال",
+      titleEn: "Business sector",
+      bodyAr:
+        "ما يتعلق بالنظام التجاري، كتأسيس وتسجيل الشركات والوكالات التجارية والعلامات التجارية، وإعادة هيكلة الشركات بما يشمل تشكيل الكيانات وحلها وعمليات الدمج والاستحواذ، إضافة إلى حوكمة الشركات وتصفية الشركات والإفلاس.",
+      bodyEn:
+        "Commercial law including company formation, registration of agencies and trademarks, restructuring, entity formation and dissolution, mergers and acquisitions, corporate governance, liquidation, and bankruptcy matters.",
+    },
+    {
+      titleAr: "الاستثمار الأجنبي",
+      titleEn: "Foreign investment",
+      bodyAr:
+        "خدمات قانونية للاستثمار الأجنبي مثل إصدار التراخيص والسجلات التجارية والتمثيل أمام الجهات في المملكة العربية السعودية.",
+      bodyEn:
+        "Legal services for foreign investment such as licenses and commercial registrations, and representation before authorities in Saudi Arabia.",
+    },
+    {
+      titleAr: "أنظمة العمل والتوظيف",
+      titleEn: "Labor and employment",
+      bodyAr:
+        "خدمات قانونية في أنظمة العمل والمنازعات العمالية ولوائح العمل وما يتصل بها.",
+      bodyEn: "Legal services on labor law, employment disputes, and work regulations.",
+      subs: [
+        {
+          titleAr: "خدمة تنظيم لوائح العمل",
+          titleEn: "Work regulations drafting and approval",
+          bodyAr: "إعداد اللوائح الخاصة بالمنشآت لتنظيم العمل واعتمادها لدى وزارة الموارد البشرية.",
+          bodyEn:
+            "Drafting establishments’ internal work regulations for organizing employment and obtaining approval from the Ministry of Human Resources.",
+        },
+      ],
+    },
+  ];
+
   const STRINGS = {
     ar: {
       skip: "تخطي إلى المحتوى",
-      brand: "مجموعة الشطير",
+      brand: "الشطير",
       brandSub: "للمحاماة والاستشارات القانونية",
       navAbout: "من نحن",
-      navServices: "مجالات العمل",
+      navServices: "خدماتنا القانونية",
+      navClients: "عملاؤنا",
       navTeam: "الفريق",
       navReviews: "آراء العملاء",
       navContact: "تواصل",
       langLabel: "English",
       ctaHeader: "055&nbsp;222&nbsp;1597",
-      heroEyebrow: "مكتب محاماة — ممارسة عامة",
-      heroTitle: "الحق يُدار بخبرة، والمصلحة تُحمى بإتقان",
+      heroEyebrow: "منشأة قانونية — مرخصة من وزارة العدل",
+      heroTitle: "الشطير للمحاماة والاستشارات القانونية",
       heroLead:
-        "نرافقك في مسارك القانوني بجدية واحتراف، من الاستشارة إلى التقاضي، مع التزام بالمصداقية والمتابعة الدقيقة لقضيتك.",
-      heroCtaSecondary: "تعرّف على تجارب العملاء",
+        "نقدّم خدمات قانونية للمنشآت والأفراد وفق ما نشرته المؤسسة عن نفسها: تأسيس 2017م، وفريق يجمع الشهادات في المجالين الشرعي والقانوني مع خبرة عملية.",
+      heroCtaSecondary: "مقتطفات من Google Maps",
+      heroCtaMail: "alshutair.law@gmail.com",
       telCaption: "اتصال مباشر",
-      statRating: "متوسط التقييم",
-      statRatingNote: "من ٥ — على Google Maps",
-      statReviews: "مراجعة موثّقة",
-      statReviewsNote: "مراجعات على Google Maps",
-      statYears: "سنوات خبرة ميدانية",
-      statYearsNote: "في أروقة العدالة",
-      heroCaption: "هوية مهنية — حضور أمام العدالة",
+      statFounded: "سنة التأسيس",
+      statFoundedNote: "وفق النشر الرسمي للمكتب",
+      statBranches: "فروع بالمملكة",
+      statBranchesNote: "الرياض، جدة، القصيم، حائل، ينبع",
+      statMojValue: "وزارة العدل",
+      statMoj: "الترخيص",
+      statMojNote: "منشأة قانونية مرخصة",
+      heroCaption: "صورة من النشر الرسمي للمكتب — قسم «من نحن»",
       aboutTitle: "من نحن",
       aboutP1:
-        "<strong>مجموعة الشطير للمحاماة والاستشارات القانونية</strong> بقيادة مالك المجموعة، المحامي والموثّق <strong>فيحان بن نقاء الشطير</strong>، يجمع المكتب بين الخبرة الميدانية والالتزام الأخلاقي بخدمة الموكّلين.",
+        "<strong>الشطير للمحاماة والاستشارات القانونية</strong> منشأة قانونية <strong>مرخصة من وزارة العدل</strong>، <strong>تأسست في عام 2017م</strong>، وتقدّم الخدمات القانونية للمنشآت والأفراد. يعتمد المكتب على فريق متخصص يجمع بين الشهادات العلمية والفنية في المجالين الشرعي والقانوني والخبرات العملية.",
       aboutP2:
-        "أكثر من عشر سنوات في أروقة العدالة وحماية المصالح — نعمل بروح الفريق ودقة الإجراءات لنصل بك إلى أفضل مسار قانوني ممكن.",
-      pill1: "سرية تامة",
-      pill2: "متابعة مرحلية واضحة",
-      pill3: "استشارات واستعجالات",
-      aboutCardKicker: "تابعنا",
-      aboutCardNote: "القنوات الرسمية للمجموعة على X",
-      servicesTitle: "مجالات العمل",
-      servicesSub: "ممارسة عامة تغطي احتياجات الأفراد والمنشآت",
-      svc1t: "القضايا العمالية",
-      svc1d: "متابعة المنازعات العمالية والمطالبات والإنهاءات وفق الأنظمة.",
-      svc2t: "الدعاوى والمرافعات",
-      svc2d: "إعداد المذكرات والمرافعة والدفاع أمام الجهات القضائية.",
-      svc3t: "الاستشارات القانونية",
-      svc3d: "رأي قانوني واضح، وخطة عمل قبل اتخاذ أي قرار.",
-      svc4t: "التوثيق",
-      svc4d: "إعداد ومراجعة الوثائق بما يتوافق مع متطلبات التوثيق.",
-      teamTitle: "فريقنا القانوني المتميز",
+        "النص أعلاه مستخرج من النشر الرسمي للمكتب (مواد تعريفية) وليس توصية خارجية.",
+      missionTitle: "رسالتنا",
+      missionText:
+        "نسعى بشكل دؤوب لتقديم أفضل الخدمات لعملائنا على أكمل وجه والمحافظة على سمعتنا والارتقاء بها دائماً والمساهمة في رفع الوعي القانوني لدى كافة أفراد المجتمع.",
+      valuesTitle: "قيمنا",
+      goalsTitle: "أهدافنا",
+      aboutCardKicker: "بيانات الاتصال المنشورة",
+      aboutBranchesTitle: "الفروع (حسب البطاقة المنشورة)",
+      servicesTitle: "خدماتنا القانونية",
+      servicesSub: "استخراج النصوص كما وردت في النشر الرسمي للمكتب",
+      docSectionTitle: "خدمات التوثيق",
+      teamTitle: "الفريق",
       teamIntro:
-        "نفخر في مجموعة الشطير للمحاماة والاستشارات القانونية بمستشارينا؛ فريقٌ يجمع بين الخبرة في تقييم المخاطر والعقود المنظمة، وساهم في مساعدة عدد كبير من الشركات والأفراد في استفساراتهم ضمن مجالات اختصاصنا. إذا كنت تبحث عن استشارة في العقارات أو العقود العامة أو القانون البحري أو التأمين أو أي مسألة قانونية أخرى، فإن مجموعة الشطير خيارٌ لمن يحتاج إلى معلومات دقيقة وسريعة في الشأن القانوني.",
-      teamClosing:
-        "بوصفتك موكّلاً لدينا، يمكنك توقّع نهجٍ مهنيٍ وشاملٍ لأي استشارة قانونية تقدّمها مجموعة الشطير للمحاماة والاستشارات القانونية. يتحدث فريقنا العربية ويتمتع بمؤهلات قانونية وخبرات عملية واسعة. وكروّاد في مجال الاستشارات القانونية، يساعدك فريقنا على اتخاذ تدابير توازن بين المخاطر والاحتياط في جميع المعاملات التجارية والقانونية.",
-      teamGridLabel: "أعضاء الفريق القانوني",
+        "الأسماء والوصف أدناه مأخوذة من قائمة داخلية مرفقة بالمشروع (team.txt) ولم تُستخرج من صور النشر الرسمي؛ يُنصح بالتحقق مع المكتب.",
+      teamClosing: "الادّعاءات التفصيلية عن الخبرة أو الترتيب تُثبت بالمستندات والاتصال المباشر.",
+      teamGridLabel: "أعضاء الفريق",
+      clientsTitle: "أبرز عملائنا",
+      clientsSub: "كما ورد في النشر الرسمي للمكتب",
       reviewsTitle: "آراء العملاء",
-      reviewsSub: "مقتطفات من تقييمات العملاء على Google Maps",
-      contactTitle: "ابدأ بخطوة واضحة",
-      contactLead: "للاستشارة أو متابعة قضيتك، يُرجى الاتصال على الرقم الرئيسي أدناه.",
-      contactCta: "حساب X — @AlshutairLAW",
-      contactNote: "حساب X للمتابعة والأخبار؛ أسرع تعامل للاستعجالات يكون عبر الاتصال.",
-      locationHint: "خدماتنا تشمل بريدة والمنطقة — كما يظهر في مراجعات Google Maps",
+      reviewsSub: "مقتطفات من نسخة مؤرشفة من تقييمات Google Maps",
+      contactTitle: "تواصل",
+      contactLead: "للاستشارة أو المتابعة، يُرجى استخدام البريد أو الهاتف المنشورين رسمياً.",
+      contactNote:
+        "مقتطفات آراء العملاء أدناه مأخوذة من نسخة مؤرشفة من مراجعات Google Maps ولا تغني عن الاطلاع على المصدر.",
+      locationHint: "مراجعات Google Maps تشير إلى تعامل في بريدة وغيرها — راجع الخرائط للتفاصيل",
       reviewStars: "تقييم 5 من 5",
-      reviewSource: "Google Maps",
-      footerBrand: "مجموعة الشطير للمحاماة",
-      footerTag: "الاستشارات القانونية",
+      reviewSource: "Google Maps (أرشيف)",
+      footerBrand: "الشطير للمحاماة والاستشارات القانونية",
+      footerTag: "AL SHUTAIR LAW FIRM",
       footerRights: "جميع الحقوق محفوظة",
       reviewPrev: "السابق",
       reviewNext: "التالي",
     },
     en: {
       skip: "Skip to content",
-      brand: "Al-Shutair Law",
-      brandSub: "Attorneys & Legal Consultancy",
+      brand: "Al-Shutair",
+      brandSub: "Attorneys & legal consultancy",
       navAbout: "About",
-      navServices: "Practice",
+      navServices: "Legal services",
+      navClients: "Clients",
       navTeam: "Team",
-      navReviews: "Client voices",
+      navReviews: "Client reviews",
       navContact: "Contact",
       langLabel: "العربية",
       ctaHeader: "055&nbsp;222&nbsp;1597",
-      heroEyebrow: "Law firm — general practice",
-      heroTitle: "Rights handled with experience; interests protected with care",
+      heroEyebrow: "Licensed legal entity — Ministry of Justice",
+      heroTitle: "Al-Shutair Law and Legal Consultations",
       heroLead:
-        "We guide you from first advice through litigation, with integrity, discretion, and disciplined follow-through on every file.",
-      heroCtaSecondary: "Read client experiences",
+        "Legal services for organizations and individuals, as stated in the firm’s own published materials: established in 2017, with a team combining qualifications in Sharia and law and practical experience.",
+      heroCtaSecondary: "Excerpts from Google Maps",
+      heroCtaMail: "alshutair.law@gmail.com",
       telCaption: "Direct call",
-      statRating: "Average rating",
-      statRatingNote: "Out of 5 — on Google Maps",
-      statReviews: "Documented reviews",
-      statReviewsNote: "Google Maps reviews",
-      statYears: "Years in practice",
-      statYearsNote: "In courtrooms and legal forums",
-      heroCaption: "Professional presence — before the law",
-      aboutTitle: "About the firm",
+      statFounded: "Year established",
+      statFoundedNote: "Per the firm’s published materials",
+      statBranches: "Branches in the Kingdom",
+      statBranchesNote: "Riyadh, Jeddah, Al-Qassim, Ha'il, Yanbu",
+      statMojValue: "Ministry of Justice",
+      statMoj: "Licensing",
+      statMojNote: "Licensed legal entity",
+      heroCaption: "Image from the firm’s published “About” materials",
+      aboutTitle: "About",
       aboutP1:
-        "<strong>Al-Shutair Law Group</strong> is led by attorney and notary <strong>Fihan bin Niqa' Al-Shutair</strong>, combining field experience with an ethical commitment to every client.",
+        "<strong>Al-Shutair Law and Legal Consultations</strong> is a <strong>legal entity licensed by the Ministry of Justice</strong>, <strong>established in 2017</strong>, providing legal services to establishments and individuals. The firm relies on a specialized team combining academic and technical qualifications in Sharia and law with practical experience.",
       aboutP2:
-        "More than ten years protecting rights and interests — we work as a team with clear procedures to reach the strongest available legal path.",
-      pill1: "Strict confidentiality",
-      pill2: "Clear phased updates",
-      pill3: "Consultations & urgent matters",
-      aboutCardKicker: "Official channel",
-      aboutCardNote: "Follow verified updates on X",
-      servicesTitle: "Practice areas",
-      servicesSub: "General practice for individuals and businesses",
-      svc1t: "Labor disputes",
-      svc1d: "Claims, terminations, and workplace matters under Saudi regulations.",
-      svc2t: "Litigation & advocacy",
-      svc2d: "Memoranda, hearings, and defense before judicial bodies.",
-      svc3t: "Legal counsel",
-      svc3d: "Clear opinions and a practical plan before you decide.",
-      svc4t: "Notarization support",
-      svc4d: "Drafting and review aligned with notarial requirements.",
-      teamTitle: "Meet our elite legal team",
+        "The paragraph above is taken from the firm’s own published brochure text, not an independent endorsement.",
+      missionTitle: "Mission",
+      missionText:
+        "We work diligently to serve our clients to the fullest, maintain and enhance our reputation, and help raise legal awareness across society.",
+      valuesTitle: "Values",
+      goalsTitle: "Goals",
+      aboutCardKicker: "Published contact details",
+      aboutBranchesTitle: "Branches (per published card)",
+      servicesTitle: "Legal services",
+      servicesSub: "Wording taken from the firm’s published materials",
+      docSectionTitle: "Documentation services",
+      teamTitle: "Team",
       teamIntro:
-        "We take great pride in our legal consultants at Al-Shutair Law. Our team of professionals, experts in risk assessment and defined contractual agreements, have helped numerous companies and individuals with legal inquiries across our areas of expertise. When you need counsel on real estate, general contracts, marine law, insurance, or any other legal matter, Al-Shutair Law is the choice of many who require accurate, expedient guidance.",
-      teamClosing:
-        "As our client, you can expect a professional, comprehensive approach to every consultation from Al-Shutair Law and Legal Consultations. Our legal team works in Arabic and brings strong qualifications and experience. As leaders in legal consultancy, we help you balance risk and precaution across commercial and legal dealings.",
-      teamGridLabel: "Legal team members",
-      reviewsTitle: "Client voices",
-      reviewsSub: "Excerpts from client reviews on Google Maps",
-      contactTitle: "Take the next step",
-      contactLead: "For a consultation or to follow up on your matter, please call the main number below.",
-      contactCta: "X — @AlshutairLAW",
-      contactNote: "Use X for updates and news; urgent matters are usually fastest by phone.",
-      locationHint: "Serving Buraidah and the wider region — as reflected on Google Maps",
+        "Names and descriptions below come from an internal list bundled with this project (team.txt) and were not transcribed from the brochure images; please confirm with the firm.",
+      teamClosing: "Specific experience claims should be verified with the firm and supporting documents.",
+      teamGridLabel: "Team members",
+      clientsTitle: "Selected clients",
+      clientsSub: "As listed in the firm’s published materials",
+      reviewsTitle: "Client reviews",
+      reviewsSub: "Excerpts from an archived copy of Google Maps reviews",
+      contactTitle: "Contact",
+      contactLead: "For consultation or follow-up, please use the officially published phone and email.",
+      contactNote:
+        "Review excerpts below come from an archived Google Maps export and should be verified at the source.",
+      locationHint: "Archived Google Maps reviews mention Buraidah and other locations — see Maps for details.",
       reviewStars: "5 out of 5 stars",
-      reviewSource: "Google Maps",
-      footerBrand: "Al-Shutair Law Group",
-      footerTag: "Legal consultancy",
+      reviewSource: "Google Maps (archive)",
+      footerBrand: "Al-Shutair Law and Legal Consultations",
+      footerTag: "AL SHUTAIR LAW FIRM",
       footerRights: "All rights reserved",
       reviewPrev: "Previous",
       reviewNext: "Next",
     },
   };
 
-  /** Quotes shortened from Google Maps reviews (archived in `reviews.txt`). */
+  /** Quotes shortened from an archived Google Maps export (`resources/reviews.txt`). */
   const REVIEWS = [
     {
       nameAr: "سليمان مصطفى",
@@ -193,51 +359,48 @@
     },
   ];
 
-  /** Team roster (source: `team.txt`). */
+  /** Team roster — names/descriptions from `resources/team.txt` (not from brochure images). */
   const TEAM = [
     {
       nameAr: "فيحان بن نقاء الشطير",
-      nameEn: "Lawyer Fayhan bin Naqaa Al-Shutair",
+      nameEn: "Fayhan bin Naqaa Al-Shutair",
       tagAr: "محامٍ",
       tagEn: "Lawyer",
-      roleAr:
-        "خبرة واسعة في الاستشارات القانونية وأكثر من 7 سنوات تخصصاً؛ يشرف على جوانب الشركات الاستشارية والمؤسسات ذات الصلة بخدمات الاستشارات القانونية.",
+      roleAr: "الاستشارات القانونية والعمل مع الشركات الاستشارية والمؤسسات المرتبطة بخدمات الاستشارات القانونية.",
       roleEn:
-        "Extensive experience in legal consultancy with more than seven years of specialization, covering consultative companies and legal firms tied to advisory services.",
+        "Legal consultancy and work with advisory companies and institutions related to legal advisory services.",
     },
     {
       nameAr: "أحمد بن رجاء الجهني",
-      nameEn: "Lawyer Ahmed bin Rajaa Al-Juhani",
+      nameEn: "Ahmed bin Rajaa Al-Juhani",
       tagAr: "محامٍ",
       tagEn: "Lawyer",
-      roleAr: "يتخصص في الشؤون الشرعية وجميع التطبيقات الحديثة للقضايا القانونية المعاصرة والمستجدة.",
-      roleEn: "Specializes in Sharia matters and the modern application of ongoing, contemporary legal issues.",
+      roleAr: "الشؤون الشرعية والتطبيقات المعاصرة للقضايا القانونية.",
+      roleEn: "Sharia matters and contemporary applications of legal issues.",
     },
     {
       nameAr: "بدر بن عبدالله المحمادي",
-      nameEn: "Lawyer Badr bin Abdullah Al-Mahmadi",
+      nameEn: "Badr bin Abdullah Al-Mahmadi",
       tagAr: "محامٍ",
       tagEn: "Lawyer",
-      roleAr:
-        "يتخصص في التمثيل أمام القضاء وحدود الترافع؛ مرجع في المنازعات والفصل والدعاوى وتصفية العلاقات بمختلف أشكالها وأنواعها.",
-      roleEn:
-        "Specializes in court representation and litigation. Go-to counsel for disputes, dismissals, lawsuits, and dissolution in all forms and types.",
+      roleAr: "التمثيل أمام القضاء والمنازعات والدعاوى وتصفية العلاقات.",
+      roleEn: "Court representation, disputes, lawsuits, and winding-up of relationships.",
     },
     {
       nameAr: "فخر الدين محمد",
       nameEn: "Fakhr Al-Din Muhammad",
       tagAr: "مستشار قانوني",
       tagEn: "Legal consultant",
-      roleAr: "مستشار قانوني مخضرم في العمل مع الشركات — الميزانيات والاستراتيجيات وقانون الإدارة.",
-      roleEn: "Seasoned legal consultant with qualifications and experience advising companies on budgets, strategy, and management law.",
+      roleAr: "العمل مع الشركات في الميزانيات والاستراتيجيات وقانون الإدارة.",
+      roleEn: "Advising companies on budgets, strategy, and management law.",
     },
     {
       nameAr: "أيمن غانم",
       nameEn: "Ayman Ghanem",
       tagAr: "مستشار قانوني",
       tagEn: "Legal consultant",
-      roleAr: "خبير في قانون العقود والمنهجيات الوقائية؛ يراجع العقود ويعيد صياغتها لضمان نتائج تعاقدية ترضي الطرفين.",
-      roleEn: "Expert in contract law and preventive legal methodologies; reviews and revises contracts so outcomes serve both parties.",
+      roleAr: "قانون العقود؛ مراجعة العقود وإعادة صياغتها.",
+      roleEn: "Contract law; contract review and redrafting.",
     },
   ];
 
@@ -247,6 +410,61 @@
       .replace(/</g, "&lt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function renderServiceLongform(rtl) {
+    const el = document.getElementById("serviceLongform");
+    if (!el) return;
+    const blocks = SERVICE_SECTIONS.map(function (sec) {
+      const title = escapeHtml(rtl ? sec.titleAr : sec.titleEn);
+      const body = escapeHtml(rtl ? sec.bodyAr : sec.bodyEn);
+      let inner =
+        "<article class=\"service-block\"><h3>" + title + "</h3><p>" + body + "</p>";
+      if (sec.subs && sec.subs.length) {
+        sec.subs.forEach(function (sub) {
+          const st = escapeHtml(rtl ? sub.titleAr : sub.titleEn);
+          const sb = escapeHtml(rtl ? sub.bodyAr : sub.bodyEn);
+          inner += "<div class=\"service-sub\"><h4>" + st + "</h4><p>" + sb + "</p></div>";
+        });
+      }
+      inner += "</article>";
+      return inner;
+    }).join("");
+
+    const t = STRINGS[rtl ? "ar" : "en"];
+    const docTitle = escapeHtml(t.docSectionTitle || "");
+    const docItems = rtl ? DOC_ITEMS_AR : DOC_ITEMS_EN;
+    const docList =
+      "<article class=\"service-block\"><h3>" +
+      docTitle +
+      "</h3><ul class=\"doc-bullets\">" +
+      docItems.map(function (x) { return "<li>" + escapeHtml(x) + "</li>"; }).join("") +
+      "</ul></article>";
+
+    el.innerHTML = blocks + docList;
+  }
+
+  function renderClients(rtl) {
+    const el = document.getElementById("clientList");
+    if (!el) return;
+    const names = rtl ? CLIENTS_AR : CLIENTS_EN;
+    el.innerHTML = names.map(function (n) { return "<li>" + escapeHtml(n) + "</li>"; }).join("");
+  }
+
+  function renderFactLists(rtl) {
+    const vals = rtl ? VALUES_AR : VALUES_EN;
+    const goals = rtl ? GOALS_AR : GOALS_EN;
+    const branches = rtl ? BRANCHES_AR : BRANCHES_EN;
+    document.querySelectorAll("[data-i18n-values]").forEach(function (node) {
+      node.innerHTML = vals.map(function (x) { return "<li>" + escapeHtml(x) + "</li>"; }).join("");
+    });
+    document.querySelectorAll("[data-i18n-goals]").forEach(function (node) {
+      node.innerHTML = goals.map(function (x) { return "<li>" + escapeHtml(x) + "</li>"; }).join("");
+    });
+    const branchLis = branches.map(function (x) { return "<li>" + escapeHtml(x) + "</li>"; }).join("");
+    document.querySelectorAll("[data-i18n-branches], [data-i18n-branches-contact]").forEach(function (node) {
+      node.innerHTML = branchLis;
+    });
   }
 
   const html = document.documentElement;
@@ -283,6 +501,9 @@
     if (reviewPrev) reviewPrev.setAttribute("aria-label", t.reviewPrev);
     if (reviewNext) reviewNext.setAttribute("aria-label", t.reviewNext);
     if (teamGrid && t.teamGridLabel) teamGrid.setAttribute("aria-label", t.teamGridLabel);
+    renderFactLists(rtl);
+    renderServiceLongform(rtl);
+    renderClients(rtl);
     renderTeam();
     renderReviews();
   }

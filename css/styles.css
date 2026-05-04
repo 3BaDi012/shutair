@@ -397,6 +397,12 @@ a:hover {
   font-size: var(--step-3);
   font-weight: 700;
   color: var(--gold);
+  line-height: 1.2;
+}
+
+.stat-value.stat-value--text {
+  font-size: clamp(1rem, 0.85rem + 0.6vw, 1.35rem);
+  word-break: break-word;
 }
 
 .stat-label {
@@ -581,6 +587,133 @@ a:hover {
   margin: 0;
   color: var(--muted);
   font-size: var(--step--1);
+}
+
+.subsection-title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  margin: 1.75rem 0 0.75rem;
+  color: var(--gold);
+}
+
+.subsection-title:first-of-type {
+  margin-top: 1rem;
+}
+
+.fact-list {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.35rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.fact-list li {
+  margin-bottom: 0.35rem;
+}
+
+.fact-list.ordered {
+  list-style-type: decimal;
+}
+
+.branch-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  font-size: var(--step--1);
+  color: var(--ink);
+}
+
+.branch-list li {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.branch-list li:last-child {
+  border-bottom: none;
+}
+
+.service-longform {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.service-block {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.25rem;
+}
+
+.service-block h3 {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  margin: 0 0 0.5rem;
+  color: var(--gold);
+}
+
+.service-block p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--step--1);
+  line-height: 1.65;
+}
+
+.service-block .service-sub {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.service-block .service-sub:first-of-type {
+  margin-top: 0.75rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+.service-block .service-sub h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+}
+
+.doc-bullets {
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1.25rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.doc-bullets li {
+  margin-bottom: 0.25rem;
+}
+
+.section-clients {
+  background: linear-gradient(180deg, rgba(22, 28, 40, 0.35), transparent);
+}
+
+.client-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.65rem 1rem;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.client-grid li {
+  padding: 0.65rem 0.85rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.contact-branches {
+  color: var(--muted);
 }
 
 /* Team */
