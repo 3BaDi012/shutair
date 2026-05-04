@@ -8,6 +8,7 @@
       brandSub: "للمحاماة والاستشارات القانونية",
       navAbout: "من نحن",
       navServices: "مجالات العمل",
+      navTeam: "الفريق",
       navReviews: "آراء العملاء",
       navContact: "تواصل",
       langLabel: "English",
@@ -45,6 +46,12 @@
       svc3d: "رأي قانوني واضح، وخطة عمل قبل اتخاذ أي قرار.",
       svc4t: "التوثيق",
       svc4d: "إعداد ومراجعة الوثائق بما يتوافق مع متطلبات التوثيق.",
+      teamTitle: "فريقنا القانوني المتميز",
+      teamIntro:
+        "نفخر في مجموعة الشطير للمحاماة والاستشارات القانونية بمستشارينا؛ فريقٌ يجمع بين الخبرة في تقييم المخاطر والعقود المنظمة، وساهم في مساعدة عدد كبير من الشركات والأفراد في استفساراتهم ضمن مجالات اختصاصنا. إذا كنت تبحث عن استشارة في العقارات أو العقود العامة أو القانون البحري أو التأمين أو أي مسألة قانونية أخرى، فإن مجموعة الشطير خيارٌ لمن يحتاج إلى معلومات دقيقة وسريعة في الشأن القانوني.",
+      teamClosing:
+        "بوصفتك موكّلاً لدينا، يمكنك توقّع نهجٍ مهنيٍ وشاملٍ لأي استشارة قانونية تقدّمها مجموعة الشطير للمحاماة والاستشارات القانونية. يتحدث فريقنا العربية ويتمتع بمؤهلات قانونية وخبرات عملية واسعة. وكروّاد في مجال الاستشارات القانونية، يساعدك فريقنا على اتخاذ تدابير توازن بين المخاطر والاحتياط في جميع المعاملات التجارية والقانونية.",
+      teamGridLabel: "أعضاء الفريق القانوني",
       reviewsTitle: "آراء العملاء",
       reviewsSub: "مقتطفات من تقييمات العملاء على Google Maps",
       contactTitle: "ابدأ بخطوة واضحة",
@@ -66,6 +73,7 @@
       brandSub: "Attorneys & Legal Consultancy",
       navAbout: "About",
       navServices: "Practice",
+      navTeam: "Team",
       navReviews: "Client voices",
       navContact: "Contact",
       langLabel: "العربية",
@@ -103,6 +111,12 @@
       svc3d: "Clear opinions and a practical plan before you decide.",
       svc4t: "Notarization support",
       svc4d: "Drafting and review aligned with notarial requirements.",
+      teamTitle: "Meet our elite legal team",
+      teamIntro:
+        "We take great pride in our legal consultants at Al-Shutair Law. Our team of professionals, experts in risk assessment and defined contractual agreements, have helped numerous companies and individuals with legal inquiries across our areas of expertise. When you need counsel on real estate, general contracts, marine law, insurance, or any other legal matter, Al-Shutair Law is the choice of many who require accurate, expedient guidance.",
+      teamClosing:
+        "As our client, you can expect a professional, comprehensive approach to every consultation from Al-Shutair Law and Legal Consultations. Our legal team works in Arabic and brings strong qualifications and experience. As leaders in legal consultancy, we help you balance risk and precaution across commercial and legal dealings.",
+      teamGridLabel: "Legal team members",
       reviewsTitle: "Client voices",
       reviewsSub: "Excerpts from client reviews on Google Maps",
       contactTitle: "Take the next step",
@@ -179,12 +193,69 @@
     },
   ];
 
+  /** Team roster (source: `team.txt`). */
+  const TEAM = [
+    {
+      nameAr: "فيحان بن نقاء الشطير",
+      nameEn: "Lawyer Fayhan bin Naqaa Al-Shutair",
+      tagAr: "محامٍ",
+      tagEn: "Lawyer",
+      roleAr:
+        "خبرة واسعة في الاستشارات القانونية وأكثر من 7 سنوات تخصصاً؛ يشرف على جوانب الشركات الاستشارية والمؤسسات ذات الصلة بخدمات الاستشارات القانونية.",
+      roleEn:
+        "Extensive experience in legal consultancy with more than seven years of specialization, covering consultative companies and legal firms tied to advisory services.",
+    },
+    {
+      nameAr: "أحمد بن رجاء الجهني",
+      nameEn: "Lawyer Ahmed bin Rajaa Al-Juhani",
+      tagAr: "محامٍ",
+      tagEn: "Lawyer",
+      roleAr: "يتخصص في الشؤون الشرعية وجميع التطبيقات الحديثة للقضايا القانونية المعاصرة والمستجدة.",
+      roleEn: "Specializes in Sharia matters and the modern application of ongoing, contemporary legal issues.",
+    },
+    {
+      nameAr: "بدر بن عبدالله المحمادي",
+      nameEn: "Lawyer Badr bin Abdullah Al-Mahmadi",
+      tagAr: "محامٍ",
+      tagEn: "Lawyer",
+      roleAr:
+        "يتخصص في التمثيل أمام القضاء وحدود الترافع؛ مرجع في المنازعات والفصل والدعاوى وتصفية العلاقات بمختلف أشكالها وأنواعها.",
+      roleEn:
+        "Specializes in court representation and litigation. Go-to counsel for disputes, dismissals, lawsuits, and dissolution in all forms and types.",
+    },
+    {
+      nameAr: "فخر الدين محمد",
+      nameEn: "Fakhr Al-Din Muhammad",
+      tagAr: "مستشار قانوني",
+      tagEn: "Legal consultant",
+      roleAr: "مستشار قانوني مخضرم في العمل مع الشركات — الميزانيات والاستراتيجيات وقانون الإدارة.",
+      roleEn: "Seasoned legal consultant with qualifications and experience advising companies on budgets, strategy, and management law.",
+    },
+    {
+      nameAr: "أيمن غانم",
+      nameEn: "Ayman Ghanem",
+      tagAr: "مستشار قانوني",
+      tagEn: "Legal consultant",
+      roleAr: "خبير في قانون العقود والمنهجيات الوقائية؛ يراجع العقود ويعيد صياغتها لضمان نتائج تعاقدية ترضي الطرفين.",
+      roleEn: "Expert in contract law and preventive legal methodologies; reviews and revises contracts so outcomes serve both parties.",
+    },
+  ];
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   const html = document.documentElement;
   const langToggle = document.getElementById("langToggle");
   const reviewDeck = document.getElementById("reviewDeck");
   const reviewPrev = document.getElementById("reviewPrev");
   const reviewNext = document.getElementById("reviewNext");
   const reviewDots = document.getElementById("reviewDots");
+  const teamGrid = document.getElementById("teamGrid");
   const yearEl = document.getElementById("year");
 
   let lang = "ar";
@@ -211,7 +282,34 @@
     }
     if (reviewPrev) reviewPrev.setAttribute("aria-label", t.reviewPrev);
     if (reviewNext) reviewNext.setAttribute("aria-label", t.reviewNext);
+    if (teamGrid && t.teamGridLabel) teamGrid.setAttribute("aria-label", t.teamGridLabel);
+    renderTeam();
     renderReviews();
+  }
+
+  function renderTeam() {
+    if (!teamGrid) return;
+    const rtl = lang === "ar";
+    teamGrid.innerHTML = TEAM.map(function (m) {
+      const name = escapeHtml(rtl ? m.nameAr : m.nameEn);
+      const tag = escapeHtml(rtl ? m.tagAr : m.tagEn);
+      const role = escapeHtml(rtl ? m.roleAr : m.roleEn);
+      return (
+        '<article class="team-card">' +
+        '<header class="team-card-head">' +
+        '<span class="team-tag">' +
+        tag +
+        "</span>" +
+        '<h3 class="team-name">' +
+        name +
+        "</h3>" +
+        "</header>" +
+        '<p class="team-role">' +
+        role +
+        "</p>" +
+        "</article>"
+      );
+    }).join("");
   }
 
   function renderReviews() {
